@@ -10,33 +10,262 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MemberRouteImport } from './routes/_member'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as MemberCatalogRouteImport } from './routes/_member.catalog'
+import { Route as MemberDashboardRouteImport } from './routes/_member.dashboard'
+import { Route as MemberFinesRouteImport } from './routes/_member.fines'
+import { Route as MemberHistoryRouteImport } from './routes/_member.history'
+import { Route as MemberLoansRouteImport } from './routes/_member.loans'
+import { Route as MemberProfileRouteImport } from './routes/_member.profile'
+import { Route as MemberReservationsRouteImport } from './routes/_member.reservations'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminBooksRouteImport } from './routes/admin.books'
+import { Route as AdminIssueRouteImport } from './routes/admin.issue'
+import { Route as AdminMembersRouteImport } from './routes/admin.members'
+import { Route as AdminProfileRouteImport } from './routes/admin.profile'
+import { Route as AdminReportsRouteImport } from './routes/admin.reports'
+import { Route as AdminReturnRouteImport } from './routes/admin.return'
+import { Route as MemberBooksBookIdRouteImport } from './routes/_member.books.$bookId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MemberRoute = MemberRouteImport.update({
+  id: '/_member',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MemberCatalogRoute = MemberCatalogRouteImport.update({
+  id: '/catalog',
+  path: '/catalog',
+  getParentRoute: () => MemberRoute,
+} as any)
+const MemberDashboardRoute = MemberDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => MemberRoute,
+} as any)
+const MemberFinesRoute = MemberFinesRouteImport.update({
+  id: '/fines',
+  path: '/fines',
+  getParentRoute: () => MemberRoute,
+} as any)
+const MemberHistoryRoute = MemberHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => MemberRoute,
+} as any)
+const MemberLoansRoute = MemberLoansRouteImport.update({
+  id: '/loans',
+  path: '/loans',
+  getParentRoute: () => MemberRoute,
+} as any)
+const MemberProfileRoute = MemberProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => MemberRoute,
+} as any)
+const MemberReservationsRoute = MemberReservationsRouteImport.update({
+  id: '/reservations',
+  path: '/reservations',
+  getParentRoute: () => MemberRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBooksRoute = AdminBooksRouteImport.update({
+  id: '/books',
+  path: '/books',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminIssueRoute = AdminIssueRouteImport.update({
+  id: '/issue',
+  path: '/issue',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMembersRoute = AdminMembersRouteImport.update({
+  id: '/members',
+  path: '/members',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProfileRoute = AdminProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReturnRoute = AdminReturnRouteImport.update({
+  id: '/return',
+  path: '/return',
+  getParentRoute: () => AdminRoute,
+} as any)
+const MemberBooksBookIdRoute = MemberBooksBookIdRouteImport.update({
+  id: '/books/$bookId',
+  path: '/books/$bookId',
+  getParentRoute: () => MemberRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/catalog': typeof MemberCatalogRoute
+  '/dashboard': typeof MemberDashboardRoute
+  '/fines': typeof MemberFinesRoute
+  '/history': typeof MemberHistoryRoute
+  '/loans': typeof MemberLoansRoute
+  '/profile': typeof MemberProfileRoute
+  '/reservations': typeof MemberReservationsRoute
+  '/admin/books': typeof AdminBooksRoute
+  '/admin/issue': typeof AdminIssueRoute
+  '/admin/members': typeof AdminMembersRoute
+  '/admin/profile': typeof AdminProfileRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/return': typeof AdminReturnRoute
+  '/admin/': typeof AdminIndexRoute
+  '/books/$bookId': typeof MemberBooksBookIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/catalog': typeof MemberCatalogRoute
+  '/dashboard': typeof MemberDashboardRoute
+  '/fines': typeof MemberFinesRoute
+  '/history': typeof MemberHistoryRoute
+  '/loans': typeof MemberLoansRoute
+  '/profile': typeof MemberProfileRoute
+  '/reservations': typeof MemberReservationsRoute
+  '/admin/books': typeof AdminBooksRoute
+  '/admin/issue': typeof AdminIssueRoute
+  '/admin/members': typeof AdminMembersRoute
+  '/admin/profile': typeof AdminProfileRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/return': typeof AdminReturnRoute
+  '/admin': typeof AdminIndexRoute
+  '/books/$bookId': typeof MemberBooksBookIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_member': typeof MemberRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/_member/catalog': typeof MemberCatalogRoute
+  '/_member/dashboard': typeof MemberDashboardRoute
+  '/_member/fines': typeof MemberFinesRoute
+  '/_member/history': typeof MemberHistoryRoute
+  '/_member/loans': typeof MemberLoansRoute
+  '/_member/profile': typeof MemberProfileRoute
+  '/_member/reservations': typeof MemberReservationsRoute
+  '/admin/books': typeof AdminBooksRoute
+  '/admin/issue': typeof AdminIssueRoute
+  '/admin/members': typeof AdminMembersRoute
+  '/admin/profile': typeof AdminProfileRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/return': typeof AdminReturnRoute
+  '/admin/': typeof AdminIndexRoute
+  '/_member/books/$bookId': typeof MemberBooksBookIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/login'
+    | '/register'
+    | '/catalog'
+    | '/dashboard'
+    | '/fines'
+    | '/history'
+    | '/loans'
+    | '/profile'
+    | '/reservations'
+    | '/admin/books'
+    | '/admin/issue'
+    | '/admin/members'
+    | '/admin/profile'
+    | '/admin/reports'
+    | '/admin/return'
+    | '/admin/'
+    | '/books/$bookId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/catalog'
+    | '/dashboard'
+    | '/fines'
+    | '/history'
+    | '/loans'
+    | '/profile'
+    | '/reservations'
+    | '/admin/books'
+    | '/admin/issue'
+    | '/admin/members'
+    | '/admin/profile'
+    | '/admin/reports'
+    | '/admin/return'
+    | '/admin'
+    | '/books/$bookId'
+  id:
+    | '__root__'
+    | '/'
+    | '/_member'
+    | '/admin'
+    | '/login'
+    | '/register'
+    | '/_member/catalog'
+    | '/_member/dashboard'
+    | '/_member/fines'
+    | '/_member/history'
+    | '/_member/loans'
+    | '/_member/profile'
+    | '/_member/reservations'
+    | '/admin/books'
+    | '/admin/issue'
+    | '/admin/members'
+    | '/admin/profile'
+    | '/admin/reports'
+    | '/admin/return'
+    | '/admin/'
+    | '/_member/books/$bookId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MemberRoute: typeof MemberRouteWithChildren
+  AdminRoute: typeof AdminRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +277,195 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_member': {
+      id: '/_member'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof MemberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_member/catalog': {
+      id: '/_member/catalog'
+      path: '/catalog'
+      fullPath: '/catalog'
+      preLoaderRoute: typeof MemberCatalogRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/_member/dashboard': {
+      id: '/_member/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof MemberDashboardRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/_member/fines': {
+      id: '/_member/fines'
+      path: '/fines'
+      fullPath: '/fines'
+      preLoaderRoute: typeof MemberFinesRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/_member/history': {
+      id: '/_member/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof MemberHistoryRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/_member/loans': {
+      id: '/_member/loans'
+      path: '/loans'
+      fullPath: '/loans'
+      preLoaderRoute: typeof MemberLoansRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/_member/profile': {
+      id: '/_member/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof MemberProfileRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/_member/reservations': {
+      id: '/_member/reservations'
+      path: '/reservations'
+      fullPath: '/reservations'
+      preLoaderRoute: typeof MemberReservationsRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/books': {
+      id: '/admin/books'
+      path: '/books'
+      fullPath: '/admin/books'
+      preLoaderRoute: typeof AdminBooksRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/issue': {
+      id: '/admin/issue'
+      path: '/issue'
+      fullPath: '/admin/issue'
+      preLoaderRoute: typeof AdminIssueRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/members': {
+      id: '/admin/members'
+      path: '/members'
+      fullPath: '/admin/members'
+      preLoaderRoute: typeof AdminMembersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/profile': {
+      id: '/admin/profile'
+      path: '/profile'
+      fullPath: '/admin/profile'
+      preLoaderRoute: typeof AdminProfileRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports': {
+      id: '/admin/reports'
+      path: '/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/return': {
+      id: '/admin/return'
+      path: '/return'
+      fullPath: '/admin/return'
+      preLoaderRoute: typeof AdminReturnRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_member/books/$bookId': {
+      id: '/_member/books/$bookId'
+      path: '/books/$bookId'
+      fullPath: '/books/$bookId'
+      preLoaderRoute: typeof MemberBooksBookIdRouteImport
+      parentRoute: typeof MemberRoute
+    }
   }
 }
 
+interface MemberRouteChildren {
+  MemberCatalogRoute: typeof MemberCatalogRoute
+  MemberDashboardRoute: typeof MemberDashboardRoute
+  MemberFinesRoute: typeof MemberFinesRoute
+  MemberHistoryRoute: typeof MemberHistoryRoute
+  MemberLoansRoute: typeof MemberLoansRoute
+  MemberProfileRoute: typeof MemberProfileRoute
+  MemberReservationsRoute: typeof MemberReservationsRoute
+  MemberBooksBookIdRoute: typeof MemberBooksBookIdRoute
+}
+
+const MemberRouteChildren: MemberRouteChildren = {
+  MemberCatalogRoute: MemberCatalogRoute,
+  MemberDashboardRoute: MemberDashboardRoute,
+  MemberFinesRoute: MemberFinesRoute,
+  MemberHistoryRoute: MemberHistoryRoute,
+  MemberLoansRoute: MemberLoansRoute,
+  MemberProfileRoute: MemberProfileRoute,
+  MemberReservationsRoute: MemberReservationsRoute,
+  MemberBooksBookIdRoute: MemberBooksBookIdRoute,
+}
+
+const MemberRouteWithChildren =
+  MemberRoute._addFileChildren(MemberRouteChildren)
+
+interface AdminRouteChildren {
+  AdminBooksRoute: typeof AdminBooksRoute
+  AdminIssueRoute: typeof AdminIssueRoute
+  AdminMembersRoute: typeof AdminMembersRoute
+  AdminProfileRoute: typeof AdminProfileRoute
+  AdminReportsRoute: typeof AdminReportsRoute
+  AdminReturnRoute: typeof AdminReturnRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminBooksRoute: AdminBooksRoute,
+  AdminIssueRoute: AdminIssueRoute,
+  AdminMembersRoute: AdminMembersRoute,
+  AdminProfileRoute: AdminProfileRoute,
+  AdminReportsRoute: AdminReportsRoute,
+  AdminReturnRoute: AdminReturnRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MemberRoute: MemberRouteWithChildren,
+  AdminRoute: AdminRouteWithChildren,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

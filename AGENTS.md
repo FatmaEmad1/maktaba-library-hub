@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Library rules are numbers in `src/lib/library/config.ts` only; never hard-code them elsewhere. Why: one place to change policy.
+- Rule checks and data changes are pure functions in `src/lib/library/rules.ts` and `actions.ts`, tested in `src/test/`; pages call them through `library` in `store.ts`. Why: buttons and actions share one source of truth.
+- Data lives in localStorage via `src/lib/library/store.ts` (null during SSR/hydration); no backend. Why: the owner asked for a frontend-only demo.
